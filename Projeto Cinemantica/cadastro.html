@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Cinemantica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="Styles.css/stylescadastro.css">
+    
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-form-wrapper">
+            <h1>Faça seu cadastro</h1>
+            <form>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <div class="input-field">
+                        <input type="email" id="email" placeholder="Digite seu email" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <div class="input-field">
+                        <input type="password" id="password" placeholder="Digite sua senha" required>
+                        <span class="toggle-password" data-target="password">
+                            <i class="fa fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirmar senha</label>
+                    <div class="input-field">
+                        <input type="password" id="confirm-password" placeholder="Digite sua senha novamente" required>
+                        <span class="toggle-password" data-target="confirm-password">
+                            <i class="fa fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="login-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Lembrar de mim</label>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Registrar</button>
+            </form>
+            <p class="signup-link">Já tem uma conta? <a href="login.html">Faça login</a></p>
+            <div class="social-login-container">
+                <div class="social-login">
+                    <a href="#" class="social-icon-btn"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="login-branding">
+            <div class="branding-content">
+                <img src="Styles.css/LogoCinemantica.png" alt="Logotipo Cinemantica" class="logo-login">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.toggle-password').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const targetId = this.dataset.target;
+                    const passwordInput = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    
+                    // Alterna o tipo do input
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    // Alterna o ícone
+                    icon.classList.toggle('fa-eye');
+                    icon.classList.toggle('fa-eye-slash');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+body {
+    margin: 0;
+    font-family: "Geometrica Sans", sans-serif;
+    background-color: #1d1d1d;
+    color: #fff;
+    overflow-x: hidden;
+    /* Impede a rolagem horizontal */
+}
+
+/* --- ESTILOS GERAIS DE LAYOUT --- */
+.content-wrapper {
+    display: flex;
+}
+
+.main-content {
+    flex-grow: 1;
+    height: calc(100vh - 80px);
+    /* Altura da viewport menos o header */
+    overflow-y: auto;
+    /* Habilita o scroll vertical */
+    transition: margin-left 0.3s ease;
+}
+
+
+/* --- ESTILOS DO HEADER --- */
+.main-header {
+    background-color: #1d1d1d;
+    padding: 0 40px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.barra-topo {
+    text-decoration: none;
+}
+
+.logo {
+    height: 120px;
+    width: auto;
+}
+
+.main-nav {
+    flex-grow: 1;
+}
+
+.acoes-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.barra-pesquisa {
+    position: relative;
+    margin-right: 20px;
+}
+
+.barra-pesquisa input {
+    background-color: transparent;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 8px 15px 8px 40px;
+    width: 250px;
+    outline: none;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.barra-pesquisa input:focus {
+    border-color: #D32F2F;
+    box-shadow: 0 0 5px rgba(211, 47, 47, 0.5);
+}
+
+.barra-pesquisa input::placeholder {
+    color: #ccc;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ccc;
+}
+
+.acoes-usuario {
+    display: flex;
+    align-items: center;
+}
+
+.notificacao-usuario {
+    position: relative;
+    margin: 0 20px;
+}
+
+.action-icon {
+    font-size: 20px;
+    color: #f5f5f5;
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background-color: #c52020;
+    border-radius: 50%;
+    border: 1px solid #212121;
+}
+
+.icone-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #333;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.profile-icon {
+    color: #fff;
+    font-size: 20px;
+}
+
+/* --- ESTILOS DO MENU HAMBURGUER --- */
+.hamburger {
+    border: none;
+    background: none;
+    border-top: 3.3px solid #fff;
+    cursor: pointer;
+    padding: 0px;
+    position: relative;
+    width: 30px;
+    height: 23px;
+    /* Altura para alinhar as barras */
+}
+
+.hamburger::after,
+.hamburger::before {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: #fff;
+    margin-top: 5px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.hamburger.active-button {
+    border-top-color: transparent;
+}
+
+.hamburger.active-button::after {
+    transform: rotate(135deg);
+    top: -8px;
+    /* Ajuste para centralizar o 'X' */
+}
+
+.hamburger.active-button::before {
+    transform: rotate(-135deg);
+    top: -3px;
+    /* Ajuste para centralizar o 'X' */
+}
+
+
+/* --- ESTILOS DA SIDEBAR --- */
+.sidebar {
+    width: 280px;
+    background-color: #1d1d1d;
+    height: calc(100vh - 80px);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid #333;
+    transition: margin-left 0.3s ease;
+    /* Anima a entrada e saída */
+}
+
+.sidebar.active-side {
+    margin-left: -280px;
+    /* Move a sidebar para fora da tela */
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+}
+
+.sidebar-nav li a .fas {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-nav li a:hover {
+    background-color: #333;
+}
+
+.sidebar-nav li a.active {
+    background-color: #D32F2F;
+    color: #fff;
+    font-weight: bold;
+}
+
+.sidebar-nav li a.active::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background-color: #D32F2F;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.following-section {
+    margin-top: 30px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+}
+
+.following-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 15px;
+}
+
+.following-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.following-header span {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.following-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.following-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.following-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.following-item .watched-count {
+    margin-left: auto;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.see-more-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.see-more-btn .fas {
+    margin-right: 8px;
+}
+
+/* --- ESTILOS DO BANNER PRINCIPAL --- */
+.main-banner {
+    position: relative;
+    height: 75vh;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 25%, transparent 70%), url('superman-2025-7680x4320-20308.jpg');
+    background-size: cover;
+    background-position: center top;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5%;
+}
+
+.conteudo-banner {
+    max-width: 500px;
+}
+
+.subtitulo-banner {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.titulo-banner {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.banner-meta {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+
+.classificacao-imdb {
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Espaço entre o logo e a nota */
+}
+
+.classificacao-filme {
+    display: flex;
+    align-items: center;
+    color: #c52020;
+}
+
+.classificacao-filme i {
+    margin-right: 3px;
+    font-size: 1.2rem;
+}
+
+
+/* Slider de miniaturas */
+.slider-thumb {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    align-items: center;
+}
+
+.thumbnails-container {
+    display: flex;
+    gap: 15px;
+    overflow: hidden;
+    flex-grow: 1;
+    justify-content: center;
+    margin: 0 15px;
+}
+
+.thumbnail {
+    width: 200px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+    opacity: 0.6;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    transform: scale(1.05);
+    border-color: #c52020;
+    opacity: 1;
+}
+
+/* Setas do slider */
+.slider-arrow {
+    background-color: #D32F2F;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background-color: #b71c1c;
+}
+
+/* --- ESTILOS DO CARROSSEL DE FILMES "EM DESTAQUE" --- */
+.movie-carousel {
+    padding: 40px 5%;
+    background-color: #1d1d1d;
+}
+
+.carousel-content-wrapper {
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+.carousel-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.movie-card {
+    background-color: transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 250px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    margin: 15px 0 10px 0;
+}
+
+.movie-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.movie-rating-icons {
+    display: flex;
+    align-items: center;
+    color: #c52020;
+}
+
+.movie-rating-icons i {
+    margin-right: 3px;
+    font-size: 1.2rem;
+}
+
+
+.carousel-progress-bar {
+    width: 40%;
+    height: 4px;
+    background-color: #444;
+    border-radius: 2px;
+    margin: 30px auto 0;
+}
+
+.progress-bar-inner {
+    width: 30%;
+    height: 100%;
+    background-color: #D32F2F;
+    border-radius: 2px;
+}
+
+/* --- ESTILOS DA SEÇÃO DE COMENTÁRIOS --- */
+.comments-section {
+    padding: 40px 5%;
+    background-color: #efefef;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-title-white {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: #000000;
+    margin: 0;
+}
+
+.view-more-btn {
+    background-color: #a42121;
+    color: #efefef;
+    border: 1px solid #a42121;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.view-more-btn:hover {
+    background-color: #d62b2b;
+    color: #efefef;
+}
+
+.comment-slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.comment-arrow {
+    background: transparent;
+    border: none;
+    color: #000000;
+    font-size: 2rem;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.comment-arrow.prev {
+    left: -50px;
+}
+
+.comment-arrow.next {
+    right: -50px;
+}
+
+.comment-card {
+    background-color: transparent;
+    border: 1px solid #000000;
+    border-radius: 15px;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.comment-user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.comment-user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.comment-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.comment-user-name {
+    display: block;
+    font-weight: bold;
+    color: #000000;
+}
+
+.comment-user-profile-link {
+    font-size: 0.8rem;
+    color: #000000;
+    cursor: pointer;
+}
+
+.follow-btn {
+    background-color: #a42121;
+    color: #efefef;
+    border: 1px solid #a42121;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.follow-btn:hover {
+    background-color: #d62b2b;
+    color: #efefef;
+}
+
+.comment-body {
+    display: flex;
+    gap: 20px;
+}
+
+.comment-movie-poster {
+    width: 150px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.comment-movie-title {
+    font-size: 1.5rem;
+    margin: 0 0 10px 0;
+    color: #000000;
+}
+
+.comment-movie-rating {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    color: #a42121;
+}
+
+.comment-movie-rating i {
+    margin-right: 3px;
+    font-size: 1.2rem;
+
+}
+
+.comment-text {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: #000000;
+}
+
+
+/* --- ESTILOS DO FOOTER --- */
+.main-footer {
+    background-color: #1d1d1d;
+    color: #e0e0e0;
+    padding: 40px 5%;
+    border-top: 1px solid #333;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-column {
+    flex: 1;
+    padding: 0 40px;
+}
+
+.footer-column.social-media {
+    border-right: 1px solid #333;
+    height: 175px;
+}
+
+
+.footer-column.footer-links {
+    border-right: 1px solid #333;
+}
+
+.footer-column h4 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #D32F2F;
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #b71c1c;
+    transform: scale(1.1);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #D32F2F;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-footer {
+    height: 150px;
+    width: auto;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* --- ESTILOS DO DROPDOWN DO USUÁRIO --- */
+.user-profile-container {
+    position: relative;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    width: 160px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+
+.user-dropdown a:hover {
+    background-color: #D32F2F;
+    color: #fff;
+}
+
+/* --- ESTILOS DA BARRA DE ROLAGEM --- */
+.main-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track {
+    background: #2c2c2c;
+    border-radius: 10px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 10px;
+    border: 2px solid #2c2c2c;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+    background-color: #D32F2F;
+}

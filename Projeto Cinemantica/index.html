@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemantica - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="Styles.css/style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <button class="hamburger active-button"></button>
+        <a href="#" class="barra-topo">
+            <img src="Styles.css/LogoCinemantica.png" alt="Logotipo Cinemantica" class="logo">
+        </a>
+        <nav class="main-nav">
+            <div class="acoes-header">
+                <div class="barra-pesquisa">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Busque aqui...">
+                </div>
+                <div class="acoes-usuario">
+                    <div class="notificacao-usuario">
+                        <i class="fas fa-bell action-icon"></i>
+                        <div class="notification-dot"></div>
+                    </div>
+                    <!-- Container para o ícone de usuário e o dropdown -->
+                    <div class="user-profile-container">
+                        <div class="icone-usuario" id="user-icon">
+                            <i class="fas fa-user profile-icon"></i>
+                        </div>
+                        <!-- Dropdown que aparece ao clicar -->
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="login.html">Fazer login</a>
+                            <a href="cadastro.html">Criar conta</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="seguindo.html"><i class="fas fa-users"></i> Seguindo</a></li>
+                    <li><a href="perfil.html"><i class="fas fa-user"></i> Perfil</a></li>
+                </ul>
+            </nav>
+            <div class="following-section">
+                <div class="following-header">
+                    <h3>Seguindo</h3>
+                    <span>Assistidos</span>
+                </div>
+                <ul class="following-list">
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U1" alt="Avatar do usuário">
+                        <span>User 1</span>
+                        <span class="watched-count">125</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U2" alt="Avatar do usuário">
+                        <span>User 2</span>
+                        <span class="watched-count">12</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U3" alt="Avatar do usuário">
+                        <span>User 3</span>
+                        <span class="watched-count">22</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U4" alt="Avatar do usuário">
+                        <span>User 4</span>
+                        <span class="watched-count">37</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U5" alt="Avatar do usuário">
+                        <span>User 5</span>
+                        <span class="watched-count">52</span>
+                    </li>
+                </ul>
+                <button class="see-more-btn">
+                    <i class="fas fa-chevron-down"></i> Ver mais
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="main-banner">
+                <div class="conteudo-banner">
+                    <h2 class="subtitulo-banner">HBO MAX</h2>
+                    <h1 class="titulo-banner">Superman</h1>
+                    <div class="banner-meta">
+                        <div class="classificacao-imdb">
+                            <span>7.2</span>
+                        </div>
+                        <div class="classificacao-filme">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-thumb">
+                    <button class="slider-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="thumbnails-container">
+                        <img src="Styles.css/superman-2025-7680x4320-20308.jpg" alt="Thumbnail 1"
+                            class="thumbnail active">
+                        <img src="Styles.css/thumb2.jpg" alt="Thumbnail 2" class="thumbnail">
+                        <img src="Styles.css/thumb3.jpg" alt="Thumbnail 3" class="thumbnail">
+                    </div>
+                    <button class="slider-arrow next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <section class="movie-carousel">
+                <h2 class="section-title">Em destaque</h2>
+                <div class="carousel-content-wrapper">
+                    <div class="carousel-container">
+                        <div class="movie-card">
+                            <img src="Styles.css/Sinners.jpg" alt="Poster do filme Pecadores" class="movie-poster">
+                            <h3 class="movie-title">Pecadores</h3>
+                            <div class="movie-meta">
+                                <div class="imdb-rating">
+                                    <span>7.6</span>
+                                </div>
+                                <div class="movie-rating-icons">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="Styles.css/F1.jpg" alt="Poster do filme F1: O Filme" class="movie-poster">
+                            <h3 class="movie-title">F1: O Filme</h3>
+                            <div class="movie-meta">
+                                <div class="imdb-rating">
+                                    <span>7.8</span>
+                                </div>
+                                <div class="movie-rating-icons">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="Styles.css/Bailarina.png" alt="Poster do filme Bailarina" class="movie-poster">
+                            <h3 class="movie-title">Bailarina</h3>
+                            <div class="movie-meta">
+                                <div class="imdb-rating">
+                                    <span>6.9</span>
+                                </div>
+                                <div class="movie-rating-icons">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-card">
+                            <img src="Styles.css/Demonslayer.jpg" alt="Poster do filme Demonslayer"
+                                class="movie-poster">
+                            <h3 class="movie-title">Demon Slayer : Infinity Castle</h3>
+                            <div class="movie-meta">
+                                <div class="imdb-rating">
+                                    <span>8.7</span>
+                                </div>
+                                <div class="movie-rating-icons">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-progress-bar">
+                        <div class="progress-bar-inner"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="comments-section">
+                <div class="comments-header">
+                    <h2 class="section-title-white">Comentários mais relevantes</h2>
+                    <button class="view-more-btn">Ver mais</button>
+                </div>
+                <div class="comment-slider-container">
+                    <button class="comment-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="comment-card">
+                        <div class="comment-user-header">
+                            <div class="comment-user-info">
+                                <img src="https://placehold.co/40x40/e0e0e0/000?text=U" alt="Avatar do usuário"
+                                    class="comment-user-avatar">
+                                <div>
+                                    <span class="comment-user-name">User</span>
+                                    <span class="comment-user-profile-link">Ver perfil</span>
+                                </div>
+                            </div>
+                            <button class="follow-btn">Seguir</button>
+                        </div>
+                        <div class="comment-body">
+                            <img src="Styles.css/HTYD.jpg" alt="Poster do filme" class="comment-movie-poster">
+                            <div class="comment-content">
+                                <h3 class="comment-movie-title">Como Treinar o Seu Dragão</h3>
+                                <div class="comment-movie-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <p class="comment-text">
+                                    "Como Treinar o Seu Dragão" é uma obra-prima da animação moderna, que emociona,
+                                    diverte e inspira. Um filme que continua relevante, seja para crianças ou adultos, e
+                                    que nos lembra do poder transformador da empatia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="comment-arrow next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+

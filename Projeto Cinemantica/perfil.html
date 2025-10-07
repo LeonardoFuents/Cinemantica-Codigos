@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemantica - Perfil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="Styles.css/styleperfil.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header class="main-header">
+        <!-- Adicionada a classe 'active-button' para o ícone do menu ficar no estado 'aberto' (X) -->
+        <button class="hamburger active-button"></button>
+
+        <a href="#" class="barra-topo">
+            <img src="Styles.css/LogoCinemantica.png" alt="Logotipo Cinemantica" class="logo">
+        </a>
+        <nav class="main-nav">
+            <div class="acoes-header">
+                <div class="barra-pesquisa">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Busque aqui...">
+                </div>
+                <div class="acoes-usuario">
+                    <div class="notificacao-usuario">
+                        <i class="fas fa-bell action-icon"></i>
+                        <div class="notification-dot"></div>
+                    </div>
+                    <div class="user-profile-container">
+                        <div class="icone-usuario" id="user-icon">
+                            <i class="fas fa-user profile-icon"></i>
+                        </div>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="login.html">Fazer login</a>
+                            <a href="cadastro.html">Criar conta</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- O 'aside' e o 'main' agora estão dentro deste wrapper -->
+    <div class="content-wrapper">
+        <!-- Removida a classe 'active-side' para a barra lateral iniciar visível -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <!-- Movida a classe 'active' do 'Home' para o 'Perfil' -->
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="seguindo.html"><i class="fas fa-users"></i> Seguindo</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-user"></i> Perfil</a></li>
+                </ul>
+            </nav>
+            <div class="following-section">
+                <div class="following-header">
+                    <h3>Seguindo</h3>
+                    <span>Assistidos</span>
+                </div>
+                <ul class="following-list">
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U1" alt="Avatar do usuário">
+                        <span>User 1</span>
+                        <span class="watched-count">125</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U2" alt="Avatar do usuário">
+                        <span>User 2</span>
+                        <span class="watched-count">12</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U3" alt="Avatar do usuário">
+                        <span>User 3</span>
+                        <span class="watched-count">22</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U4" alt="Avatar do usuário">
+                        <span>User 4</span>
+                        <span class="watched-count">37</span>
+                    </li>
+                    <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U5" alt="Avatar do usuário">
+                        <span>User 5</span>
+                        <span class="watched-count">52</span>
+                    </li>
+                     <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U6" alt="Avatar do usuário">
+                        <span>User 6</span>
+                        <span class="watched-count">98</span>
+                    </li>
+                     <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U7" alt="Avatar do usuário">
+                        <span>User 7</span>
+                        <span class="watched-count">41</span>
+                    </li>
+                     <li class="following-item">
+                        <img src="https://placehold.co/40x40/e0e0e0/000?text=U8" alt="Avatar do usuário">
+                        <span>User 8</span>
+                        <span class="watched-count">66</span>
+                    </li>
+                </ul>
+                <button class="see-more-btn">
+                    <i class="fas fa-chevron-down"></i> Ver mais
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-page-content">
+                <section class="profile-header">
+                    <img src="Styles.css/user123.webp" alt="Avatar do Usuário" class="profile-avatar">
+                    <div class="profile-info">
+                        <h1>Usuario123</h1>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">6</span>
+                                <span class="stat-label">Avaliações</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Seguindo</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">75</span>
+                                <span class="stat-label">Seguidores</span>
+                            </div>
+                        </div>
+                        <button class="edit-profile-btn">Editar Perfil</button>
+                    </div>
+                </section>
+
+                <section class="reviewed-movies-section">
+                    <h2>Filmes Avaliados</h2>
+                    <div class="reviewed-movies-list">
+                        <div class="movie-review-card">
+                            <img src="Styles.css/Sinners.jpg" alt="Poster do filme Sinners" class="movie-poster">
+                            <div class="review-content">
+                                <h3>Pecadores</h3>
+                                <div class="review-movie-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star-half-alt "></i><i class="far fa-star"></i>
+                                </div>
+                                <div>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam</div>
+                                <div style="width: 60%;">quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+                                    commodo consequat.</div>
+                            </div>
+                        </div>
+                        <div class="movie-review-card">
+                            <img src="Styles.css/Bailarina.png" alt="Poster do filme Demon Slayer" class="movie-poster">
+                            <div class="review-content">
+                                <h3>Bailarina</h3>
+                                <div class="review-movie-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="far fa-star"></i><i class="far fa-star"></i>
+                                </div>
+                                <div>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam</div>
+                                <div style="width: 60%;">quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+                                    commodo consequat.</div>
+                            </div>
+                        </div>
+                        <div class="movie-review-card">
+                            <img src="Styles.css/Demonslayer.jpg" alt="Poster do filme Demon Slayer"
+                                class="movie-poster">
+                            <div class="review-content">
+                                <h3>Demon Slayer</h3>
+                                <div class="review-movie-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam</div>
+                                <div style="width: 60%;">quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+                                    commodo consequat.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="other-users-section">
+                    <h2>Perfis recomendados</h2>
+                    <div class="users-carousel-wrapper">
+                        <button class="user-carousel-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                        <div class="users-carousel">
+                            <div class="user-carousel-item">
+                                <img src="Styles.css/user2.png" alt="Avatar do Pedro">
+                                <span>Pedro</span>
+                            </div>
+                            <div class="user-carousel-item">
+                                <img src="Styles.css/user3.png" alt="Avatar do João">
+                                <span>João</span>
+                            </div>
+                            <div class="user-carousel-item">
+                                <img src="Styles.css/user1.png" alt="Avatar da Bruna">
+                                <span>Bruna</span>
+                            </div>
+                        </div>
+                        <button class="user-carousel-arrow next"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </section>
+            </div>
+
+            
+        </main>
+    </div>
+
+    
+</body>
+
+</html>
+
