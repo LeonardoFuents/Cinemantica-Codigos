@@ -7,7 +7,6 @@ body {
     /* Impede a rolagem horizontal */
 }
 
-/* --- ESTILOS GERAIS DE LAYOUT --- */
 .content-wrapper {
     display: flex;
 }
@@ -15,9 +14,7 @@ body {
 .main-content {
     flex-grow: 1;
     height: calc(100vh - 80px);
-    /* Altura da viewport menos o header */
     overflow-y: auto;
-    /* Habilita o scroll vertical */
     transition: margin-left 0.3s ease;
 }
 
@@ -58,25 +55,27 @@ body {
 }
 
 .barra-pesquisa input {
-    background-color: transparent;
-    border: 1px solid #555;
-    border-radius: 20px;
+    background-color: #1d1d1d; /* A cor de fundo DEVE ser a mesma do container pai */
+    border: none; /* Removemos a borda para o efeito funcionar */
+    border-radius: 8px;
     padding: 8px 15px 8px 40px;
     width: 250px;
     outline: none;
     transition: all 0.3s ease;
     color: #fff;
+    /* As duas sombras, uma clara e uma escura, criam o efeito de profundidade */
+    box-shadow: inset 5px 5px 10px #161616,
+                inset -5px -5px 10px #242424;
 }
 
 .barra-pesquisa input:focus {
-    border-color: #D32F2F;
-    box-shadow: 0 0 5px rgba(211, 47, 47, 0.5);
+    /* Ao focar, removemos o efeito neomórfico e mantemos o brilho para feedback */
+    box-shadow: 0 0 8px rgba(211, 47, 47, 0.6);
 }
 
 .barra-pesquisa input::placeholder {
     color: #ccc;
 }
-
 .search-icon {
     position: absolute;
     left: 15px;
@@ -130,15 +129,13 @@ body {
 
 /* --- ESTILOS DO MENU HAMBURGUER --- */
 .hamburger {
+    /* display: block; */
     border: none;
     background: none;
     border-top: 3.3px solid #fff;
     cursor: pointer;
     padding: 0px;
     position: relative;
-    width: 30px;
-    height: 23px;
-    /* Altura para alinhar as barras */
 }
 
 .hamburger::after,
@@ -153,21 +150,25 @@ body {
     transition: 0.3s;
 }
 
-.hamburger.active-button {
+.active-side {
+    display: none;
+    transition: 0.3s ease;
+}
+
+.active-button {
     border-top-color: transparent;
+    margin-bottom: 20px;
 }
 
-.hamburger.active-button::after {
+.active-button::after {
     transform: rotate(135deg);
-    top: -8px;
-    /* Ajuste para centralizar o 'X' */
 }
 
-.hamburger.active-button::before {
+.active-button::before {
     transform: rotate(-135deg);
-    top: -3px;
-    /* Ajuste para centralizar o 'X' */
+    top: 8px;
 }
+
 
 
 /* --- ESTILOS DA SIDEBAR --- */
@@ -182,12 +183,10 @@ body {
     flex-shrink: 0;
     border-right: 1px solid #333;
     transition: margin-left 0.3s ease;
-    /* Anima a entrada e saída */
 }
 
 .sidebar.active-side {
     margin-left: -280px;
-    /* Move a sidebar para fora da tela */
 }
 
 .sidebar-nav ul {
@@ -308,33 +307,98 @@ body {
 .main-banner {
     position: relative;
     height: 75vh;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 25%, transparent 70%), url('superman-2025-7680x4320-20308.jpg');
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.9) 25%, transparent 70%);
     background-size: cover;
     background-position: center top;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: 0 5%;
+    overflow: hidden;
+        opacity: 0;
+    transition: opacity 0.8s ease-in-out; 
+}
+
+.main-banner.loaded {
+    opacity: 1;
 }
 
 .conteudo-banner {
-    max-width: 500px;
+    position: relative;
+    z-index: 10;
+    max-width: 800px; 
+    margin: 0 auto; 
+    text-align: center;
+}
+
+
+.conteudo-banner {
+
+    max-width: 800px; 
+    margin-left: auto;  
+    margin-right: auto; 
+    text-align: center;
 }
 
 .subtitulo-banner {
+    justify-content: center;
     font-size: 1.8rem;
     font-weight: 500;
     margin: 0 0 10px 0;
-    text-transform: uppercase;
     letter-spacing: 1px;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.5), 
+        4px 4px 8px rgba(0, 0, 0, 0.3); 
 }
 
 .titulo-banner {
-    font-size: 4rem;
-    font-weight: 700;
+    font-size: 6rem;
+    font-weight: 100;
     margin: 0;
     line-height: 1.1;
+    text-align: center;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.5),
+        4px 4px 8px rgba(0, 0, 0, 0.3); 
 }
+
+.background-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.background-carousel img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 1;
+}
+
+.background-carousel img.active {
+    opacity: 1;
+}
+
+.background-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
 
 .banner-meta {
     display: flex;
@@ -348,7 +412,6 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    /* Espaço entre o logo e a nota */
 }
 
 .classificacao-filme {
@@ -362,8 +425,6 @@ body {
     font-size: 1.2rem;
 }
 
-
-/* Slider de miniaturas */
 .slider-thumb {
     position: absolute;
     bottom: 30px;
@@ -509,165 +570,6 @@ body {
     border-radius: 2px;
 }
 
-/* --- ESTILOS DA SEÇÃO DE COMENTÁRIOS --- */
-.comments-section {
-    padding: 40px 5%;
-    background-color: #efefef;
-}
-
-.comments-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.section-title-white {
-    font-size: 1.8rem;
-    font-weight: 500;
-    color: #000000;
-    margin: 0;
-}
-
-.view-more-btn {
-    background-color: #a42121;
-    color: #efefef;
-    border: 1px solid #a42121;
-    padding: 10px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.view-more-btn:hover {
-    background-color: #d62b2b;
-    color: #efefef;
-}
-
-.comment-slider-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.comment-arrow {
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-size: 2rem;
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-}
-
-.comment-arrow.prev {
-    left: -50px;
-}
-
-.comment-arrow.next {
-    right: -50px;
-}
-
-.comment-card {
-    background-color: transparent;
-    border: 1px solid #000000;
-    border-radius: 15px;
-    padding: 20px;
-    width: 100%;
-    max-width: 800px;
-}
-
-.comment-user-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #000000;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-}
-
-.comment-user-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.comment-user-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-}
-
-.comment-user-name {
-    display: block;
-    font-weight: bold;
-    color: #000000;
-}
-
-.comment-user-profile-link {
-    font-size: 0.8rem;
-    color: #000000;
-    cursor: pointer;
-}
-
-.follow-btn {
-    background-color: #a42121;
-    color: #efefef;
-    border: 1px solid #a42121;
-    padding: 8px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.follow-btn:hover {
-    background-color: #d62b2b;
-    color: #efefef;
-}
-
-.comment-body {
-    display: flex;
-    gap: 20px;
-}
-
-.comment-movie-poster {
-    width: 150px;
-    height: auto;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.comment-movie-title {
-    font-size: 1.5rem;
-    margin: 0 0 10px 0;
-    color: #000000;
-}
-
-.comment-movie-rating {
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    color: #a42121;
-}
-
-.comment-movie-rating i {
-    margin-right: 3px;
-    font-size: 1.2rem;
-
-}
-
-.comment-text {
-    font-size: 1.3rem;
-    line-height: 1.6;
-    color: #000000;
-}
-
-
 /* --- ESTILOS DO FOOTER --- */
 .main-footer {
     background-color: #1d1d1d;
@@ -796,7 +698,7 @@ body {
     display: block;
     padding: 12px 20px;
     color: #e0e0e0;
-    text-decoration: none;
+    text-decoration: none;  
     font-size: 0.95rem;
     transition: background-color 0.2s ease;
 }
@@ -824,4 +726,90 @@ body {
 
 .main-content::-webkit-scrollbar-thumb:hover {
     background-color: #D32F2F;
+}
+
+
+/* --- ESTILOS DA NOVA SEÇÃO "FILMES BOMBANDO" --- */
+.movie-grid {
+    padding: 40px 5%;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 300px;
+    gap: 20px;
+}
+
+.grid-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: scale(1.05);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* The overlay container */
+.grid-item-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 50%, transparent);
+    color: #fff;
+    transform: translateY(100%);
+    transition: transform 0.4s ease-in-out;
+    box-sizing: border-box;
+}
+
+.grid-item:hover .grid-item-info {
+    transform: translateY(0);
+}
+
+.grid-movie-title {
+    margin: 0 0 5px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.grid-movie-rating {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.grid-movie-rating .fa-star {
+    color: #c52020;
+    margin-right: 8px;
+}
+
+.grid-item:nth-child(1) {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+.grid-item:nth-child(2) {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+}
+
+.grid-item:nth-child(3) {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+}
+
+.grid-item:nth-child(4) {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
 }

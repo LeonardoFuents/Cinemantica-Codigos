@@ -7,6 +7,7 @@
     <title>Cinemantica - Home</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="Styles.css/style.css">
+    <script src="scriptcarrossel.js"></script>
 </head>
 
 <body>
@@ -26,12 +27,10 @@
                         <i class="fas fa-bell action-icon"></i>
                         <div class="notification-dot"></div>
                     </div>
-                    <!-- Container para o ícone de usuário e o dropdown -->
                     <div class="user-profile-container">
                         <div class="icone-usuario" id="user-icon">
                             <i class="fas fa-user profile-icon"></i>
                         </div>
-                        <!-- Dropdown que aparece ao clicar -->
                         <div class="user-dropdown" id="user-dropdown">
                             <a href="login.html">Fazer login</a>
                             <a href="cadastro.html">Criar conta</a>
@@ -91,31 +90,13 @@
 
         <main class="main-content">
             <section class="main-banner">
-                <div class="conteudo-banner">
-                    <h2 class="subtitulo-banner">HBO MAX</h2>
-                    <h1 class="titulo-banner">Superman</h1>
-                    <div class="banner-meta">
-                        <div class="classificacao-imdb">
-                            <span>7.2</span>
-                        </div>
-                        <div class="classificacao-filme">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <i class="far fa-star"></i>
-                        </div>
-                    </div>
+                <div class="background-carousel">
                 </div>
-                <div class="slider-thumb">
-                    <button class="slider-arrow prev"><i class="fas fa-chevron-left"></i></button>
-                    <div class="thumbnails-container">
-                        <img src="Styles.css/superman-2025-7680x4320-20308.jpg" alt="Thumbnail 1"
-                            class="thumbnail active">
-                        <img src="Styles.css/thumb2.jpg" alt="Thumbnail 2" class="thumbnail">
-                        <img src="Styles.css/thumb3.jpg" alt="Thumbnail 3" class="thumbnail">
-                    </div>
-                    <button class="slider-arrow next"><i class="fas fa-chevron-right"></i></button>
+
+                <div class="conteudo-banner">
+                    <h1 class="titulo-banner">CINEMANTICA</h1>
+                    <p class="subtitulo-banner">Sua rede social para avaliar e comentar filmes. Siga pessoas, curta
+                        opiniões e compartilhe o que você achou!</p>
                 </div>
             </section>
 
@@ -188,55 +169,77 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="movie-card">
+                            <img src="Styles.css/Demonslayer.jpg" alt="Poster do filme Demonslayer"
+                                class="movie-poster">
+                            <h3 class="movie-title">Demon Slayer : Infinity Castle</h3>
+                            <div class="movie-meta">
+                                <div class="imdb-rating">
+                                    <span>8.7</span>
+                                </div>
+                                <div class="movie-rating-icons">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="carousel-progress-bar">
                         <div class="progress-bar-inner"></div>
                     </div>
                 </div>
-
             </section>
 
-            <section class="comments-section">
-                <div class="comments-header">
-                    <h2 class="section-title-white">Comentários mais relevantes</h2>
-                    <button class="view-more-btn">Ver mais</button>
-                </div>
-                <div class="comment-slider-container">
-                    <button class="comment-arrow prev"><i class="fas fa-chevron-left"></i></button>
-                    <div class="comment-card">
-                        <div class="comment-user-header">
-                            <div class="comment-user-info">
-                                <img src="https://placehold.co/40x40/e0e0e0/000?text=U" alt="Avatar do usuário"
-                                    class="comment-user-avatar">
-                                <div>
-                                    <span class="comment-user-name">User</span>
-                                    <span class="comment-user-profile-link">Ver perfil</span>
-                                </div>
-                            </div>
-                            <button class="follow-btn">Seguir</button>
-                        </div>
-                        <div class="comment-body">
-                            <img src="Styles.css/HTYD.jpg" alt="Poster do filme" class="comment-movie-poster">
-                            <div class="comment-content">
-                                <h3 class="comment-movie-title">Como Treinar o Seu Dragão</h3>
-                                <div class="comment-movie-rating">
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="fas fa-star"></i>
-                                    <i class="far fa-star"></i>
-                                </div>
-                                <p class="comment-text">
-                                    "Como Treinar o Seu Dragão" é uma obra-prima da animação moderna, que emociona,
-                                    diverte e inspira. Um filme que continua relevante, seja para crianças ou adultos, e
-                                    que nos lembra do poder transformador da empatia.
-                                </p>
+<section class="movie-grid">
+                <h2 class="section-title">Filmes Bombando</h2>
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <img src="Styles.css/Demonslayer.jpg" alt="Poster do filme Demonslayer">
+                        <div class="grid-item-info">
+                            <h4 class="grid-movie-title">Demon Slayer</h4>
+                            <div class="grid-movie-rating">
+                                <i class="fas fa-star"></i>
+                                <span>8.7</span>
                             </div>
                         </div>
                     </div>
-                    <button class="comment-arrow next"><i class="fas fa-chevron-right"></i></button>
+                    <div class="grid-item">
+                        <img src="Styles.css/spider-man-across-the-spider-verse-1920x1080-v0-ki4gcq26iw4b1.png" alt="Poster do filme Spiderman">
+                        <div class="grid-item-info">
+                            <h4 class="grid-movie-title">Homem Aranha no aranhaverso</h4>
+                            <div class="grid-movie-rating">
+                                <i class="fas fa-star"></i>
+                                <span>7.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item">
+                        <img src="Styles.css/spider-man-across-the-spider-verse-1920x1080-v0-ki4gcq26iw4b1.png" alt="Poster do filme Spiderman">
+                        <div class="grid-item-info">
+                            <h4 class="grid-movie-title">Homem Aranha no aranhaverso</h4>
+                            <div class="grid-movie-rating">
+                                <i class="fas fa-star"></i>
+                                <span>7.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item">
+                        <img src="Styles.css/Demonslayer.jpg" alt="Poster do filme Demonslayer">
+                        <div class="grid-item-info">
+                            <h4 class="grid-movie-title">Demon Slayer</h4>
+                            <div class="grid-movie-rating">
+                                <i class="fas fa-star"></i>
+                                <span>8.7</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
+
 
         </main>
     </div>
@@ -246,4 +249,3 @@
 </body>
 
 </html>
-
